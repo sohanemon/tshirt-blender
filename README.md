@@ -58,10 +58,11 @@ The JPEG bytes are `result.image`. Existing files are skipped unless
 
 Before each request, `gen` adds a fixed T-shirt art direction to the prompt:
 one centered, complete graphic with a clean silhouette, generous margins, and
-a uniform gray background intended to make background removal easier. FLUX.1
-Schnell accepts a single prompt string, so this is prepended in the app rather
-than sent as a separate system role. The combined prompt must fit the model's
-2048-character limit.
+a uniform background intended to make background removal easier. Edit
+`PRINT_ART_BACKGROUND_COLOR` in `src/lib/utils/image-gen.ts` to choose the
+background description. FLUX.1 Schnell accepts a single prompt string, so the
+art direction is prepended in the app rather than sent as a separate system
+role. The combined prompt must fit the model's 2048-character limit.
 
 ## `remove-bg`
 
