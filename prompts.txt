@@ -6,3 +6,9 @@ woodcut: a tiger leaping forward, head turned toward the viewer
 mascot: a charging ram with curled horns, bold and energetic
 geometric: a red sports car turning through a mountain pass
 woodblock: a koi fish swimming upward through curling waves
+woodcut: a mountain fox standing alert among tall pine branches
+mascot: a proud eagle swooping forward with wings spread wide
+geometric: a crescent moon rising over angular desert mountains
+woodblock: a crane flying above a winding river and distant hills
+retro: a vintage rocket lifting off through a field of stars
+retro-text: TAKE THE SCENIC ROUTE

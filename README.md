@@ -63,9 +63,11 @@ Before each request, `gen` adds a fixed T-shirt art direction to the prompt:
 one centered, complete graphic with a clean silhouette, generous margins, and
 a uniform background intended to make background removal easier. Edit
 `PRINT_ART_BACKGROUND_COLOR` in `src/lib/utils/image-gen.ts` to choose the
-background description. The concept leads the prompt, followed by an optional
-style direction and concise print-art guidance. The combined prompt is limited
-to 2048 characters.
+background description. New artwork uses chroma-key green to help background
+removal preserve black outlines and ink details. The concept leads the prompt,
+followed by an optional style direction and concise print-art guidance. The
+combined prompt is limited to 2048 characters. Regenerate existing images with
+`--force` to apply the new background.
 
 Available styles include `woodcut`, `mascot`, `geometric`, `woodblock`,
 `retro`, and `retro-text`. `prompts.example.txt` has T-shirt-focused examples;
