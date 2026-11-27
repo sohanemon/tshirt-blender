@@ -38,7 +38,7 @@ describe('readCloudflareCredentials', () => {
 });
 
 describe('generateImage', () => {
-	test('posts the prompt and decodes result.image', async () => {
+	test('posts a multipart prompt and decodes result.image', async () => {
 		let captured: { url: string; init: RequestInit } | undefined;
 		const fetchImpl: typeof fetch = async (input, init) => {
 			captured = { url: String(input), init: init ?? {} };
@@ -63,10 +63,11 @@ describe('generateImage', () => {
 		expect(captured?.init.method).toBe('POST');
 		const headers = new Headers(captured?.init.headers);
 		expect(headers.get('authorization')).toBe('Bearer tok');
-		expect(headers.get('content-type')).toBe('application/json');
-		expect(JSON.parse(String(captured?.init.body))).toEqual({
-			prompt: 'a cat astronaut on mars',
-		});
+		expect(headers.get('content-type')).toBeNull();
+		expect(captured?.init.body).toBeInstanceOf(FormData);
+		expect((captured?.init.body as FormData).get('prompt')).toBe(
+			'a cat astronaut on mars',
+		);
 	});
 
 	test('includes the Cloudflare error message', async () => {

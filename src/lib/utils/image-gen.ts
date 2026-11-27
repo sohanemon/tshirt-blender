@@ -1,5 +1,5 @@
-/** Flux schnell on Cloudflare Workers AI. Matches the working curl model id. */
-export const DEFAULT_FLUX_MODEL = '@cf/black-forest-labs/flux-1-schnell';
+/** Higher-detail FLUX.2 [dev] on Cloudflare Workers AI. */
+export const DEFAULT_FLUX_MODEL = '@cf/black-forest-labs/flux-2-dev';
 
 /** Workers AI rejects prompts outside this length. */
 export const PROMPT_MAX = 2048;
@@ -12,12 +12,15 @@ export const PRINT_ART_BACKGROUND_COLOR = 'solid black (#000000)';
 
 export const PRINT_ART_PROMPT_SUFFIX = `. Preserve the requested subject, style, colors, and intentional details. Show exactly one complete, isolated graphic, centered and fully inside the frame with generous clear margins. Make it visually memorable with a clean outer silhouette, crisp edges, strong contrast, and rich detail contained within the artwork. Use a polished illustration finish suitable for apparel printing. Set the background to a perfectly flat, uniform ${PRINT_ART_BACKGROUND_COLOR}, with no texture or gradient. Keep the selected background color out of the artwork to make removal reliable. Do not include a shirt, person, mockup, scene, environment, props, frame, border, cast shadow, watermark, or unintended text. Keep intentional white features outlined so they remain part of the artwork.`;
 
-export function buildPrintArtPrompt(concept: string): string {
+export function buildPrintArtPrompt(concept: string, style?: string): string {
 	const trimmedConcept = concept.trim();
 	if (trimmedConcept.length === 0) {
 		throw new Error('Prompt concept must not be empty');
 	}
-	const prompt = `${PRINT_ART_PROMPT_PREFIX}${trimmedConcept}${PRINT_ART_PROMPT_SUFFIX}`;
+	const styleDirection = style?.trim()
+		? ` Apply this visual style: ${style.trim()}.`
+		: '';
+	const prompt = `${PRINT_ART_PROMPT_PREFIX}${trimmedConcept}${styleDirection ? `.${styleDirection}` : ''}${PRINT_ART_PROMPT_SUFFIX}`;
 	if (prompt.length > PROMPT_MAX) {
 		throw new Error(
 			`Prompt with T-shirt art direction must be at most ${PROMPT_MAX} characters (received ${prompt.length})`,
@@ -66,14 +69,21 @@ export async function generateImage(
 
 	const fetchImpl = request.fetch ?? fetch;
 	const url = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(request.accountId)}/ai/run/${request.model}`;
-	// NOTE: The working curl sends a JSON object. fetch will not set this header for a string body.
+	const isFlux2 = request.model.includes('/flux-2-');
+	const requestBody = isFlux2
+		? (() => {
+				const form = new FormData();
+				form.set('prompt', request.prompt);
+				return form;
+			})()
+		: JSON.stringify({ prompt: request.prompt });
 	const response = await fetchImpl(url, {
 		method: 'POST',
 		headers: {
 			Authorization: `Bearer ${request.apiToken}`,
-			'Content-Type': 'application/json',
+			...(isFlux2 ? {} : { 'Content-Type': 'application/json' }),
 		},
-		body: JSON.stringify({ prompt: request.prompt }),
+		body: requestBody,
 	});
 
 	let body: unknown;

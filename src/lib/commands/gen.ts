@@ -1,4 +1,4 @@
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { notify, timer, toast } from '@ts-utilities/notify';
@@ -6,8 +6,8 @@ import { Command } from 'commander';
 
 import { createLimiter } from '../utils/async';
 import {
-	DEFAULT_FLUX_MODEL,
 	buildPrintArtPrompt,
+	DEFAULT_FLUX_MODEL,
 	generateImage,
 	readCloudflareCredentials,
 } from '../utils/image-gen';
@@ -72,7 +72,7 @@ export function genCommand() {
 
 				let entries: ReturnType<typeof parsePromptFile>;
 				try {
-					entries = parsePromptFile(text);
+					entries = parsePromptFile(text, await loadStyles());
 				} catch (err) {
 					notify.error(err instanceof Error ? err.message : String(err));
 					process.exitCode = 1;
@@ -109,7 +109,7 @@ export function genCommand() {
 									skipped++;
 									return;
 								}
-								const prompt = buildPrintArtPrompt(entry.prompt);
+								const prompt = buildPrintArtPrompt(entry.prompt, entry.style);
 								const bytes = await generateImage({
 									accountId: credentials.accountId,
 									apiToken: credentials.apiToken,
@@ -139,4 +139,25 @@ export function genCommand() {
 				}
 			});
 		});
+}
+
+async function loadStyles(): Promise<Map<string, string>> {
+	const stylesDir = path.resolve(import.meta.dir, '../../styles');
+	const styles = new Map<string, string>();
+	let files: string[];
+	try {
+		files = await readdir(stylesDir);
+	} catch (err) {
+		if ((err as NodeJS.ErrnoException).code === 'ENOENT') return styles;
+		throw err;
+	}
+
+	for (const file of files) {
+		if (!file.endsWith('.md')) continue;
+		const name = file.slice(0, -3).toLowerCase();
+		const prompt = (await readFile(path.join(stylesDir, file), 'utf8')).trim();
+		if (!prompt) throw new Error(`Style file is empty: ${file}`);
+		styles.set(name, prompt);
+	}
+	return styles;
 }

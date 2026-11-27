@@ -4,6 +4,7 @@ export interface PromptEntry {
 	slug: string;
 	/** Prompt text sent to the image API. */
 	prompt: string;
+	style?: string;
 	/** 1-based line number in the source file. */
 	line: number;
 }
@@ -12,9 +13,12 @@ const EXPLICIT_SLUG = /^[a-z0-9][a-z0-9-]{0,40}$/;
 
 /**
  * Parses a prompt file. Blank lines and `#` comments are skipped.
- * `slug: prompt` sets the filename; any other line is the prompt itself.
+ * `style: prompt` applies a named style; `slug: prompt` sets the filename.
  */
-export function parsePromptFile(text: string): PromptEntry[] {
+export function parsePromptFile(
+	text: string,
+	styles: ReadonlyMap<string, string> = new Map(),
+): PromptEntry[] {
 	const used = new Set<string>();
 	let fallbacks = 0;
 	const entries: PromptEntry[] = [];
@@ -24,15 +28,38 @@ export function parsePromptFile(text: string): PromptEntry[] {
 		const raw = lines[index]?.trim() ?? '';
 		if (raw.length === 0 || raw.startsWith('#')) continue;
 
+		const colon = raw.indexOf(':');
+		const styleName = colon < 0 ? '' : raw.slice(0, colon).trim().toLowerCase();
+		const style = styles.get(styleName);
+		if (style !== undefined) {
+			const prompt = raw.slice(colon + 1).trim();
+			if (!prompt)
+				throw new Error(
+					`Line ${index + 1}: style "${styleName}" has no prompt`,
+				);
+			const slug = uniqueSlug(
+				slugify(prompt) ?? nextFallback(++fallbacks),
+				used,
+			);
+			entries.push({ slug, prompt, style, line: index + 1 });
+			continue;
+		}
+
 		const parsed = splitSlug(raw, index + 1);
-		const slug = uniqueSlug(parsed.slug ?? slugify(parsed.prompt) ?? nextFallback(++fallbacks), used);
+		const slug = uniqueSlug(
+			parsed.slug ?? slugify(parsed.prompt) ?? nextFallback(++fallbacks),
+			used,
+		);
 		entries.push({ slug, prompt: parsed.prompt, line: index + 1 });
 	}
 
 	return entries;
 }
 
-function splitSlug(raw: string, line: number): { slug?: string; prompt: string } {
+function splitSlug(
+	raw: string,
+	line: number,
+): { slug?: string; prompt: string } {
 	const colon = raw.indexOf(':');
 	if (colon === -1) return { prompt: raw };
 

@@ -36,6 +36,9 @@ bun src/cli.ts overlay \
 Reads `CF_ACCOUNT_ID` and `CF_API_TOKEN` (or `CLOUDFLARE_ACCOUNT_ID` and
 `CLOUDFLARE_API_TOKEN`). Each line of the prompt file becomes one JPEG.
 Blank lines and `#` comments are skipped. `slug: prompt` sets the filename.
+Style prompts live in `src/styles/<style-name>.md`. Use
+`style-name: artwork concept` to apply one; the filename is derived from the
+concept.
 
 ```sh
 bun src/cli.ts gen \
@@ -47,12 +50,12 @@ bun src/cli.ts gen \
 | --- | --- | --- |
 | `--prompts <path>` | required | Prompt file, one prompt per line |
 | `--out <dir>` | `out/images` | Output folder |
-| `--model <id>` | `@cf/black-forest-labs/flux-1-schnell` | Workers AI model |
+| `--model <id>` | `@cf/black-forest-labs/flux-2-dev` | Workers AI model |
 | `--concurrency <n>` | `2` | Parallel requests |
 | `--force` | off | Overwrite existing files |
 
-The request body is `{ "prompt": "..." }`, posted to
-`/accounts/$CF_ACCOUNT_ID/ai/run/@cf/black-forest-labs/flux-1-schnell`.
+The default FLUX.2 [dev] request sends `prompt` as multipart form data to
+`/accounts/$CF_ACCOUNT_ID/ai/run/@cf/black-forest-labs/flux-2-dev`.
 The JPEG bytes are `result.image`. Existing files are skipped unless
 `--force` is set. A failed line does not stop the rest of the file.
 
@@ -60,9 +63,12 @@ Before each request, `gen` adds a fixed T-shirt art direction to the prompt:
 one centered, complete graphic with a clean silhouette, generous margins, and
 a uniform background intended to make background removal easier. Edit
 `PRINT_ART_BACKGROUND_COLOR` in `src/lib/utils/image-gen.ts` to choose the
-background description. FLUX.1 Schnell accepts a single prompt string, so the
+background description. FLUX.2 [dev] accepts a single prompt string, so the
 art direction is prepended in the app rather than sent as a separate system
-role. The combined prompt must fit the model's 2048-character limit.
+role. The combined prompt is limited to 2048 characters.
+
+For example, `src/styles/woodcut.md` contains the reusable style direction,
+and a prompt line such as `woodcut: a jumping tiger` uses it.
 
 ## `remove-bg`
 
