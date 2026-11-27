@@ -1,16 +1,16 @@
-/** Higher-detail FLUX.2 [dev] on Cloudflare Workers AI. */
-export const DEFAULT_FLUX_MODEL = '@cf/black-forest-labs/flux-2-dev';
+/** NOTE: Use FLUX.2 [klein] 4B for commercial use and fast generation. */
+export const DEFAULT_FLUX_MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
 
 /** Workers AI rejects prompts outside this length. */
 export const PROMPT_MAX = 2048;
 
 export const PRINT_ART_PROMPT_PREFIX =
-	'Create a striking, professionally art-directed T-shirt graphic from this concept: ';
+	'An original T-shirt print illustration of ';
 
 export const PRINT_ART_BACKGROUND_COLOR = 'solid black (#000000)';
 // export const PRINT_ART_BACKGROUND_COLOR = 'chroma-key green (#00FF00)';
 
-export const PRINT_ART_PROMPT_SUFFIX = `. Preserve the requested subject, style, colors, and intentional details. Show exactly one complete, isolated graphic, centered and fully inside the frame with generous clear margins. Make it visually memorable with a clean outer silhouette, crisp edges, strong contrast, and rich detail contained within the artwork. Use a polished illustration finish suitable for apparel printing. Set the background to a perfectly flat, uniform ${PRINT_ART_BACKGROUND_COLOR}, with no texture or gradient. Keep the selected background color out of the artwork to make removal reliable. Do not include a shirt, person, mockup, scene, environment, props, frame, border, cast shadow, watermark, or unintended text. Keep intentional white features outlined so they remain part of the artwork.`;
+export const PRINT_ART_PROMPT_SUFFIX = ` Make the subject the clear focal point in a compact, balanced composition, centered with generous clear space around it. Use a bold, recognizable outer silhouette, crisp high-contrast shapes, and a limited, intentional palette with print-friendly detail. Present the artwork alone on a perfectly flat, uniform ${PRINT_ART_BACKGROUND_COLOR}; keep that exact background color out of the design.`;
 
 export function buildPrintArtPrompt(concept: string, style?: string): string {
 	const trimmedConcept = concept.trim();
@@ -18,9 +18,9 @@ export function buildPrintArtPrompt(concept: string, style?: string): string {
 		throw new Error('Prompt concept must not be empty');
 	}
 	const styleDirection = style?.trim()
-		? ` Apply this visual style: ${style.trim()}.`
+		? ` Render it in this style: ${style.trim()}.`
 		: '';
-	const prompt = `${PRINT_ART_PROMPT_PREFIX}${trimmedConcept}${styleDirection ? `.${styleDirection}` : ''}${PRINT_ART_PROMPT_SUFFIX}`;
+	const prompt = `${PRINT_ART_PROMPT_PREFIX}${trimmedConcept}.${styleDirection}${PRINT_ART_PROMPT_SUFFIX}`;
 	if (prompt.length > PROMPT_MAX) {
 		throw new Error(
 			`Prompt with T-shirt art direction must be at most ${PROMPT_MAX} characters (received ${prompt.length})`,

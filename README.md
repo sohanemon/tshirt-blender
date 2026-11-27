@@ -50,12 +50,12 @@ bun src/cli.ts gen \
 | --- | --- | --- |
 | `--prompts <path>` | required | Prompt file, one prompt per line |
 | `--out <dir>` | `out/images` | Output folder |
-| `--model <id>` | `@cf/black-forest-labs/flux-2-dev` | Workers AI model |
+| `--model <id>` | `@cf/black-forest-labs/flux-2-klein-4b` | Workers AI model |
 | `--concurrency <n>` | `2` | Parallel requests |
 | `--force` | off | Overwrite existing files |
 
-The default FLUX.2 [dev] request sends `prompt` as multipart form data to
-`/accounts/$CF_ACCOUNT_ID/ai/run/@cf/black-forest-labs/flux-2-dev`.
+The default FLUX.2 [klein] 4B request sends `prompt` as multipart form data to
+`/accounts/$CF_ACCOUNT_ID/ai/run/@cf/black-forest-labs/flux-2-klein-4b`.
 The JPEG bytes are `result.image`. Existing files are skipped unless
 `--force` is set. A failed line does not stop the rest of the file.
 
@@ -63,12 +63,14 @@ Before each request, `gen` adds a fixed T-shirt art direction to the prompt:
 one centered, complete graphic with a clean silhouette, generous margins, and
 a uniform background intended to make background removal easier. Edit
 `PRINT_ART_BACKGROUND_COLOR` in `src/lib/utils/image-gen.ts` to choose the
-background description. FLUX.2 [dev] accepts a single prompt string, so the
-art direction is prepended in the app rather than sent as a separate system
-role. The combined prompt is limited to 2048 characters.
+background description. The concept leads the prompt, followed by an optional
+style direction and concise print-art guidance. The combined prompt is limited
+to 2048 characters.
 
-For example, `src/styles/woodcut.md` contains the reusable style direction,
-and a prompt line such as `woodcut: a jumping tiger` uses it.
+Available styles include `woodcut`, `mascot`, `geometric`, `woodblock`,
+`retro`, and `retro-text`. `prompts.example.txt` has T-shirt-focused examples;
+each style is written for bold shapes, limited colors, and details that remain
+readable at print size.
 
 ## `remove-bg`
 

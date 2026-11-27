@@ -1,3 +1,8 @@
-retro: blue whale
-retro-text: happy birthday sohan
-retro: beautiful cat
+retro: a blue whale breaching upward through a curling ocean wave, side profile, tail lifted high
+retro-text: HAPPY BIRTHDAY SOHAN
+retro: a curious cat sitting upright with its tail curled around its paws, looking upward
+retro: a classic convertible driving past a palm tree at sunset
+woodcut: a tiger leaping forward, head turned toward the viewer
+mascot: a charging ram with curled horns, bold and energetic
+geometric: a red sports car turning through a mountain pass
+woodblock: a koi fish swimming upward through curling waves

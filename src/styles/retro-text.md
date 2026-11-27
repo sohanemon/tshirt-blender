@@ -1,9 +1,1 @@
-STYLE: Groovy retro typographic shape-lettering design.
-
-Chunky, bold, bubbly hand-lettered typography in a 1970s groovy style, with soft rounded letterforms, slightly wavy baselines, and playful uneven sizes. Letters are packed tightly together with very small gaps, and some letters are scaled much larger than others for emphasis (usually the key word is the largest). Lines of text vary in size and slight rotation, and some words overlap or nest into each other, so the whole text block fills a single bold shape. Every word must be spelled exactly as given and be easy to read.
-
-SHAPE: The text cluster forms one clear overall silhouette (the shape the subject description specifies). The outer edge of the shape is made of the letters themselves, with no separate outline or frame.
-
-COLOR: A smooth vertical gradient across the lettering, from a pale, soft pastel tint at the top to a saturated, rich, vivid tone at the bottom, using a single color family (for example pale pink to hot magenta).
-
-TEXTURE: subtle watercolor-style blotches and soft speckles where color is slightly denser or lighter, like a vintage screen-printed shirt. 
+1970s groovy hand-lettered screen-print typography. Treat the supplied words as the exact text to render, preserving their spelling and order. Make the lettering large, bold, rounded, and easy to read, arranged in a compact centered block with playful size changes and gently wavy baselines. Use a limited high-contrast palette of warm cream, coral, and golden yellow, with crisp edges and only light print grain. Keep all letters fully visible and distinct from the solid black background.

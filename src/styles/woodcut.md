@@ -1,0 +1,1 @@
+Bold hand-carved linocut illustration for a screen-printed T-shirt. Build the subject from large, clear warm-cream shapes with a few coral accents and carved line details that reveal the black background as open negative space. Use expressive cut marks, strong directional movement, and a distinctive readable silhouette. Keep fine marks sparse enough to remain clear at print size.

@@ -1,4 +1,8 @@
-# One image per line. "slug: prompt" sets the filename.
-whale: linocut sperm whale, bold black ink
-horse: white horse head, screen-print, facing left
-red sports car, three-quarter view, flat vector
+# One image per line. Use "style-name: concept" to apply a style from src/styles.
+woodcut: a tiger leaping forward, head turned toward the viewer
+mascot: a charging ram with curled horns, bold and energetic
+geometric: a red sports car turning through a mountain pass
+woodblock: a koi fish swimming upward through curling waves
+retro: a sperm whale breaching in front of a striped sunset
+retro: a classic convertible driving past a palm tree at sunset
+retro-text: GOOD VIBRATIONS
