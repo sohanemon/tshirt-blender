@@ -1,0 +1,1 @@
+Retro 1970s graphic tee aesthetic with a funny, playful, quirky mood. Render the subject as a bold, chunky, expressive vintage illustration with exaggerated details and a memorable personality. Pair it with chunky retro serif typography that complements the illustration. Use the soft, matte, slightly faded look of water-based screen printing.

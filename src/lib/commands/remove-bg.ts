@@ -1,15 +1,10 @@
-import {
-	mkdir,
-	readdir,
-	readFile,
-	rm,
-	stat,
-	writeFile,
-} from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { notify, timer } from '@ts-utilities/notify';
 import { $ } from 'bun';
 import { Command } from 'commander';
+
+import { keyGreenBackground } from '../utils/chroma-key';
 
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 
@@ -66,6 +61,20 @@ async function fileExists(file: string): Promise<boolean> {
 	}
 }
 
+async function removeWithModel(image: Buffer, model: string): Promise<Buffer> {
+	if (!Bun.which('rembg')) {
+		throw new Error('rembg was not found; run `mise install` in this project');
+	}
+	const result = await $`rembg i -m ${model} - < ${new Response(image)}`;
+	const output = Buffer.from(await result.arrayBuffer());
+	if (output.length === 0) throw new Error('rembg returned an empty image');
+	return output;
+}
+
+async function removeBackground(image: Buffer, model: string): Promise<Buffer> {
+	return (await keyGreenBackground(image)) ?? removeWithModel(image, model);
+}
+
 async function runSingle(input: string, output: string, force: boolean) {
 	if (!force && (await fileExists(output))) {
 		notify.warning(`Skipped existing output: ${output}`);
@@ -73,11 +82,7 @@ async function runSingle(input: string, output: string, force: boolean) {
 	}
 	await mkdir(path.dirname(output), { recursive: true });
 	const bytes = await readFile(input);
-	const result =
-		await $`rembg i -m birefnet-general - < ${new Response(bytes)}`;
-	const outputBytes = Buffer.from(await result.arrayBuffer());
-	if (outputBytes.length === 0)
-		throw new Error('rembg returned an empty image');
+	const outputBytes = await removeBackground(bytes, 'birefnet-general');
 	await writeFile(output, outputBytes);
 	return { written: 1, skipped: 0, failed: 0 };
 }
@@ -106,36 +111,27 @@ async function runBatch(
 		outputs.add(file.output);
 	}
 
-	const existed = new Set<string>();
-	for (const file of files) {
-		if (await fileExists(file.output)) {
-			existed.add(file.output);
-			if (force) await rm(file.output);
-		}
-	}
 	await mkdir(outputDir, { recursive: true });
-	let commandError: unknown;
-	try {
-		await $`rembg p -m isnet-general-use ${inputDir} ${outputDir}`;
-	} catch (error) {
-		commandError = error;
-	}
-
 	let written = 0;
 	let skipped = 0;
 	let failed = 0;
 	for (const file of files) {
-		if (!(await fileExists(file.output))) {
-			failed++;
-			notify.error(`Failed ${file.input}: rembg did not create ${file.output}`);
-		} else if (existed.has(file.output) && !force) {
+		if (!force && (await fileExists(file.output))) {
 			skipped++;
-		} else {
-			written++;
+			continue;
 		}
-	}
-	if (commandError && failed === 0) {
-		throw commandError;
+		try {
+			const image = await readFile(file.input);
+			const output = await removeBackground(image, 'isnet-general-use');
+			await mkdir(path.dirname(file.output), { recursive: true });
+			await writeFile(file.output, output);
+			written++;
+		} catch (error) {
+			failed++;
+			notify.error(
+				`Failed ${file.input}: ${error instanceof Error ? error.message : String(error)}`,
+			);
+		}
 	}
 	return { written, skipped, failed };
 }
@@ -148,14 +144,6 @@ export function removeBgCommand() {
 		.option('--force', 'Overwrite existing output files', false)
 		.action(async (options: RemoveBackgroundOptions) => {
 			await timer.measure(async () => {
-				if (!Bun.which('rembg')) {
-					notify.error(
-						'rembg was not found; run `mise install` in this project',
-					);
-					process.exitCode = 1;
-					return;
-				}
-
 				const input = path.resolve(options.input);
 				let inputStats: Awaited<ReturnType<typeof stat>>;
 				try {

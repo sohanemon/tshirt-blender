@@ -76,8 +76,10 @@ readable at print size.
 
 ## `remove-bg`
 
-Uses the `rembg` CLI installed through `mise.toml`. Single-image processing
-uses the `birefnet-general` model; folder batches use `isnet-general-use`.
+Uses a chroma key for images whose border is predominantly the configured green
+(`#00FF00`), with a soft edge and green despill. Other images fall back to the
+`rembg` CLI installed through `mise.toml`: single-image processing uses
+`birefnet-general`, and folder batches use `isnet-general-use`.
 
 ```sh
 # Writes photo.out.png beside photo.jpg
@@ -98,7 +100,8 @@ bun src/cli.ts remove-bg --input photos/ --out out/transparent/
 
 Inputs are preserved. Folder batches accept JPG, PNG, and WebP images and
 preserve subfolders in the output. Existing outputs are skipped unless
-`--force` is provided.
+`--force` is provided. Use `--force` to regenerate outputs created before the
+chroma-key path was added.
 
 ## `overlay`
 

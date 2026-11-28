@@ -1,16 +1,9 @@
-retro: a blue whale breaching upward through a curling ocean wave, side profile, tail lifted high
-retro-text: HAPPY BIRTHDAY SOHAN
-retro: a curious cat sitting upright with its tail curled around its paws, looking upward
-retro: a classic convertible driving past a palm tree at sunset
-woodcut: a tiger leaping forward, head turned toward the viewer
-mascot: a charging ram with curled horns, bold and energetic
-geometric: a red sports car turning through a mountain pass
-woodblock: a koi fish swimming upward through curling waves
-woodcut: a mountain fox standing alert among tall pine branches
-mascot: a proud eagle swooping forward with wings spread wide
-geometric: a crescent moon rising over angular desert mountains
-woodblock: a crane flying above a winding river and distant hills
-retro: a vintage rocket lifting off through a field of stars
-retro-text: TAKE THE SCENIC ROUTE
-grunge: a Disney Princess-inspired clip-art design featuring a symbol inspired by Naruto
-nostalgic: a vintage car traveling through a scenic countryside
+
+retro: a tiny astronaut tending a garden of strange flowers on the moon
+retro-text: STAY A LITTLE WEIRD
+retro-tee: a smug pigeon stealing a slice of pizza, with the phrase "This Is My Lunch"
+mascot: a scrappy badger charging forward with a tiny flag held high
+geometric: a red fox curled into a crescent beneath a cluster of stars
+woodblock: a heron standing among tall reeds beside a winding river
+woodcut: a mountain goat leaping across a narrow rocky ledge
+nostalgic: an old bicycle leaning beside a small countryside flower stand
