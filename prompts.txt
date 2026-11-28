@@ -12,3 +12,5 @@ geometric: a crescent moon rising over angular desert mountains
 woodblock: a crane flying above a winding river and distant hills
 retro: a vintage rocket lifting off through a field of stars
 retro-text: TAKE THE SCENIC ROUTE
+grunge: a Disney Princess-inspired clip-art design featuring a symbol inspired by Naruto
+nostalgic: a vintage car traveling through a scenic countryside

@@ -1,23 +1,17 @@
-/** NOTE: Use FLUX.2 [klein] 4B for commercial use and fast generation. */
-export const DEFAULT_FLUX_MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
-
-/** Workers AI rejects prompts outside this length. */
-export const PROMPT_MAX = 2048;
-
-export const PRINT_ART_PROMPT_PREFIX =
-	'An original T-shirt print illustration of ';
-
-export const PRINT_ART_BACKGROUND_COLOR = 'chroma-key green (#00FF00)';
-
-export const PRINT_ART_PROMPT_SUFFIX = ` Make the subject the clear focal point in a compact, balanced composition, centered with generous clear space around it. Use a bold, recognizable outer silhouette, crisp high-contrast shapes, and a limited, intentional palette with print-friendly detail. Present the artwork alone on a perfectly flat, uniform ${PRINT_ART_BACKGROUND_COLOR}; keep that exact background color out of the design.`;
+import {
+	PRINT_ART_PROMPT_PREFIX,
+	PRINT_ART_PROMPT_SUFFIX,
+	PROMPT_MAX,
+} from '../constants';
 
 export function buildPrintArtPrompt(concept: string, style?: string): string {
 	const trimmedConcept = concept.trim();
 	if (trimmedConcept.length === 0) {
 		throw new Error('Prompt concept must not be empty');
 	}
-	const styleDirection = style?.trim()
-		? ` Render it in this style: ${style.trim()}.`
+	const styleText = style?.trim().replace(/[.\s]+$/, '');
+	const styleDirection = styleText
+		? ` Render it in this style: ${styleText}.`
 		: '';
 	const prompt = `${PRINT_ART_PROMPT_PREFIX}${trimmedConcept}.${styleDirection}${PRINT_ART_PROMPT_SUFFIX}`;
 	if (prompt.length > PROMPT_MAX) {

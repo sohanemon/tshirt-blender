@@ -1,0 +1,1 @@
+Grunge vector aesthetic with a dark color scheme, distressed ink texture, and rough printed edges. Mix Disney Princess-inspired clip-art elements with a Naruto-inspired symbol. Give it an Angus McKie-inspired science-fiction illustration feel with detailed, atmospheric linework.

@@ -3,11 +3,10 @@ import path from 'node:path';
 
 import { notify, timer, toast } from '@ts-utilities/notify';
 import { Command } from 'commander';
-
+import { DEFAULT_FLUX_MODEL } from '../constants';
 import { createLimiter } from '../utils/async';
 import {
 	buildPrintArtPrompt,
-	DEFAULT_FLUX_MODEL,
 	generateImage,
 	readCloudflareCredentials,
 } from '../utils/image-gen';

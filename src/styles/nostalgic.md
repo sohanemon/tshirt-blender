@@ -1,0 +1,1 @@
+Nostalgic retro aesthetic with a vintage jazz-era mood and cinematic countryside scenery. Render the vintage vehicle and landscape with a Jakub Rozalski-inspired blend of painterly realism and surreal, atmospheric storytelling. Add a restrained sepia gradient along the artwork's outer edges.
