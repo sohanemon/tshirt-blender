@@ -35,7 +35,7 @@
 	"dependencies": {
 		"@ts-utilities/notify": "^0.1.12",
 		"commander": "^15.0.0",
-		"inquirer": "^14.0.2",
+		"inquirer": "^16.0.0",
 		"sharp": "^0.35.3"
 	},
 	"license": "MIT",
